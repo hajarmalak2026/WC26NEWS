@@ -1,0 +1,765 @@
+:root{
+  --cerule-1: #007BA7;
+  --cerule-2: #37B8D4;
+  --blue-main:#007BA7;    
+  --blue-light:#0098c7;
+  --text:#fff;
+  --logo-size: 45px;
+  font-family:Arial, sans-serif;
+  --yellow-highlight: #fdd835; /* Couleur utilisée dans le footer */
+  --blue-highlight: #1e88e5;  /* Couleur utilisée dans le footer */
+  --footer-bg-cta: #1a1f71;
+  --countdown-color: #00c3ff;
+  --blue-main: linear-gradient(90deg, #008000, #004080); /* Dégradé vert/bleu du thème */
+}
+body{
+  margin:0; 
+  padding: 0;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  background:#f5f9fc;
+  background: linear-gradient(180deg, var(--cerule-1) 0%, var(--cerule-2) 55%, var(--light) 100%);
+  color: #111;
+}
+
+
+.header-main {
+    width: 94%;
+    background: var(--blue-main);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    position: fixed;
+    z-index: 9999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    height: 100px;
+    top: 0;
+    left: 0;
+}
+.header-main .menu a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: bold;
+}
+
+.header-main .language-box {
+    display: flex;
+    align-items: center;
+}
+
+
+.logo img{
+  width:var(--logo-size);
+  height:var(--logo-size);
+  object-fit:contain;
+  border-radius:4px;
+  width: 100px; /* قم بتغيير هذه القيمة */
+  height: 100px; /* قم بتغيير هذه القيمة */
+}
+
+
+nav{
+  display:flex;
+  gap:25px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:15px;
+  font-weight:600;
+  text-transform:uppercase;
+  white-space:nowrap;
+  transition:0.2s;
+}
+
+nav a:hover{
+  opacity:0.7;
+}
+
+
+.language-box{
+  display:flex;
+  align-items:center;
+  background:rgba(255,255,255,0.2);
+  padding:5px 10px;
+  border-radius:6px;
+}
+
+.language-box .globe{
+  font-size:18px;
+  margin-left:8px;
+}
+
+.language-box select{
+  background:transparent;
+  border:none;
+  color:white;
+  font-size:14px;
+  font-weight:bold;
+  outline:none;
+  cursor:pointer;
+}
+
+
+.language-box select::-ms-expand{
+  display:none;
+}
+
+.language-box select option{
+  color:black;
+}
+
+@media(max-width:860px){
+  header{
+    flex-direction:column;
+    gap:12px;
+    text-align:center;
+  }
+  nav{
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+}
+
+
+/* ===== BANNER ===== */
+.banner {
+    width: 100%;
+    height: 530px;
+    margin-top: 100px;
+    position: relative;
+    width: 101%;
+    height: 530px; /* تعديل الطول */
+    overflow: hidden;
+}
+
+.banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* باش الصورة تغطي كامل المساحة */
+}
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 101%;
+}
+.banner-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.banner-title {
+    position: absolute;
+    bottom: 350px; /* شوية فوق */
+    left: 50%;
+    transform: translateX(-50%);
+    color: white; /* خلي اللون أبيض */
+    font-size: 3vw;
+    font-weight: bold;
+    text-shadow: 0 0 15px black;
+    text-align: center;
+}
+
+.banner-subtitle {
+    position: absolute;
+    bottom: 320px; /* تحت العنوان مباشرة */
+    left: 50%;
+    transform: translateX(-50%);
+    color: white; /* اللون أبيض */
+    font-size: 1.5vw;
+    font-weight: 500;
+    text-shadow: 0 0 10px black;
+    text-align: center;
+}
+
+/* ===== COUNTRY SECTION ===== */
+.country-block {
+    width: 85%;
+    margin: 50px auto;
+    text-align: left; /* الفقرات تبدأ من اليسار */
+    position: relative;
+}
+
+
+.country-title {
+    font-size: 35px;
+    margin-bottom: 10px;
+    text-align: center; /* العنوان يبقى فالنص */
+    font-weight: bolder;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    
+}
+
+
+.underline {
+    width: 350px; /* السطر قصير ويقع تحت العنوان */
+    height: 8px;
+    margin: 0 auto 25px auto;
+    border-radius: 3px;
+}
+
+/* ========= CANADA ========= */
+.country-title.canada {
+    background: linear-gradient(90deg, #8b0000, #d32f2f, #ffa726, #ffcc80);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.underline.canada {
+background: linear-gradient(90deg, #8b0000, #d32f2f, #ffa726, #ffcc80);
+}
+
+#Hajar {
+  color: #5A251C;
+  font-size: 21px;
+  background-color: #EECEC8;
+}
+
+
+/* ========= MEXICO ========= */
+.country-title.mexico {
+    background: linear-gradient(to right, #006847, #CE1126);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.underline.mexico {
+background: linear-gradient(to right, #006847, #CE1126);
+}
+
+
+/* ========= USA ========= */
+.country-title.usa {
+    background: linear-gradient(to right, #2F5597, #D46A6A);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+.underline.usa {
+background: linear-gradient(to right, #2F5597, #D46A6A);
+}
+
+.country-image-large {
+    width: 100%;
+    max-width: 700px;
+    height: 350px;
+    margin: 20px auto;
+    display: block;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3); /* ظل خفيف للصورة */
+}
+
+.country-description {
+    width: 100%;
+    margin: 20px 0 50px 0;
+    font-size: 15px;
+    color: #111;
+    text-align: left;
+    line-height: 1.5;
+    font-family: 'Georgia', serif;
+    padding-left: 0; /* مسافة بسيطة من اليسار */
+    margin-bottom: 20px;
+}
+
+.country-description p {
+    margin-bottom: 0;
+}
+
+/* بعض التنسيقات للـEmoji لتكون ملفتة */
+.country-description p span {
+    font-size: 22px;
+    margin-right: 5px;
+}
+
+
+
+/* ===== SLIDER ===== */
+.slider-container {
+    width: 100%;
+    display: flex;
+    margin: 100px auto 0 auto;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-top: 30px;
+}
+
+.slider {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 20px 10px;
+    margin-bottom: 30px;
+}
+
+.slider::-webkit-scrollbar {
+    height: 10px;
+}
+
+.card {
+    min-width: 280px;
+    max-width: 280px;
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    flex-shrink: 0;
+    text-align: center;
+}
+
+@media(min-width: 768px) {
+    .card {
+        /* Affiche deux cartes (50% de l'espace moins le gap) */
+        min-width: calc(50% - 10px); 
+    }
+}
+
+/* --- Media Query pour Desktop (1100px) --- */
+@media(min-width: 1100px) {
+    .card {
+        /* Affiche trois cartes (33.33% de l'espace moins le gap) */
+        min-width: calc(33.33% - 13.33px);
+    }
+    /* Cache les flèches si on en voit déjà beaucoup */
+    .arrow {
+        display: none;
+    }
+    .slider-container {
+        padding: 0; /* Plus besoin d'espace pour les flèches si elles sont cachées */
+        max-width: 1200px; /* Limite le slider pour un grand écran */
+    }
+}
+
+/* Media Query pour Mobile (moins de 600px) */
+@media (max-width: 600px) {
+    .country-block {
+        width: 95%; /* Prend plus de place sur les petits écrans */
+        margin: 30px auto;
+    }
+
+    .country-title {
+        font-size: 1.8rem; /* Titre plus petit */
+    }
+
+    .underline {
+        width: 150px; /* Ligne soulignée plus courte */
+        height: 5px;
+        margin-bottom: 15px;
+    }
+
+    .country-description {
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    #Hajar {
+        font-size: 1rem;
+    }
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.arrow {
+    background: black;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    margin: 0 10px;
+}
+
+.arrow.left {
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s ease;
+}
+
+.arrow:hover {
+    background: #333;
+}
+.villes {
+  font-size: 14px;
+  color: #4e4d3d;
+  font-weight: bolder;
+
+
+}
+
+
+/* Footer d'engagement (CTA + Compte à rebours) */
+.wc-footer-engagement {
+    background-color: var(--footer-bg-cta);
+    color: #f0f0f0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.footer-cta-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap; /* Rendu responsive */
+}
+
+.countdown-block, .newsletter-block {
+    text-align: center;
+    flex: 1;
+    min-width: 280px;
+}
+
+.countdown-block h3, .newsletter-block h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+#countdown-timer {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--countdown-color);
+    margin: 15px 0;
+}
+
+.timer-unit {
+    display: inline-block;
+}
+
+/* Formulaire Newsletter */
+.newsletter-form {
+    display: flex;
+    margin-top: 20px;
+}
+
+.newsletter-form input[type="email"] {
+    padding: 12px;
+    border: none;
+    flex-grow: 1;
+    border-radius: 5px 0 0 5px;
+    font-size: 1rem;
+}
+
+.subscribe-btn {
+    background-color: var(--countdown-color);
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: 700;
+    border-radius: 0 5px 5px 0;
+    transition: background-color 0.3s;
+    color: white; /* Ajout pour la lisibilité */
+}
+
+.subscribe-btn:hover {
+    background-color: #00a4d1;
+}
+
+
+/* Footer Principal (site-footer) */
+.site-footer {
+    background: var(--blue-main);
+    color: #fff;
+    padding: 30px 5%;
+    border-top: 5px solid transparent;
+    border-image: linear-gradient(to right, var(--yellow-highlight), var(--blue-highlight));
+    border-image-slice: 1;
+    animation: slideUp 1s ease-out;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap; /* Rendu responsive */
+    gap: 30px;
+}
+
+.site-footer h2 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 3px solid transparent;
+    width: fit-content;
+    white-space: nowrap;
+}
+
+.footer-links h2 {
+    border-color: var(--yellow-highlight);
+}
+.footer-social h2 {
+    border-color: var(--blue-highlight);
+}
+
+.footer-info {
+    max-width: 40%;
+    min-width: 250px;
+    flex-grow: 1;
+}
+.copyright-text {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+.copyright-text .highlight-yellow {
+    color: var(--yellow-highlight);
+}
+.developer-info {
+    display: flex;
+    align-items: center;
+    color: #999;
+    font-size: 14px;
+}
+.developer-info p {
+    margin: 0;
+}
+
+.icon-placeholder {
+    width: 25px;
+    height: 25px;
+    background-color: var(--blue-highlight);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+    margin-right: 10px;
+    box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.2);
+}
+
+/* Liens du Footer */
+.links-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.footer-link-button {
+    text-decoration: none;
+    color: #fff;
+    background-color: var(--link-bg);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: background-color 0.3s;
+    white-space: nowrap;
+}
+.footer-link-button:hover {
+    background-color: #2c3e50;
+}
+
+/* Icônes Sociales */
+.social-icons {
+    display: flex;
+    gap: 10px;
+}
+.social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    transition: transform 0.2s;
+    background-color: var(--link-bg);
+}
+.social-icon:hover {
+    transform: translateY(-2px);
+}
+
+.instagram {
+    /* Style spécifique Instagram pour le dégradé */
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.x {
+    background-color: #000;
+}
+.facebook {
+    background-color: #1a273b;
+}
+.youtube {
+    background-color: #FF0000;
+}
+
+.icon-text {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.facebook .icon-text {
+    font-size: 24px;
+    font-weight: 900;
+}
+.youtube .icon-text {
+    font-size: 18px;
+}
+
+/* ========================================= */
+/* 5. RESPONSIVE MEDIA QUERIES               */
+/* ========================================= */
+
+/* Tablette / Petits écrans */
+@media(max-width:1100px){
+    main {
+        margin-top: 160px;
+    }
+}
+
+/* Mobile */
+@media(max-width:860px){
+    /* Header */
+    header{
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+        padding: 15px 20px;
+    }
+    nav{
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-left: 0;
+    }
+    .language-box {
+        margin-left: 0;
+    }
+    .header-title-container {
+        order: -1; /* Place le titre en haut */
+        min-width: 100%;
+    }
+    
+    /* Footer */
+    .footer-cta-container, .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-info {
+        max-width: 100%;
+    }
+    .developer-info {
+        justify-content: center;
+    }
+    .site-footer h2 {
+        margin-top: 15px;
+        width: 100%;
+        border-bottom: none;
+    }
+    .footer-links, .footer-social {
+        width: 100%;
+        text-align: center;
+    }
+    .links-group, .social-icons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .history-section {
+        padding: 20px;
+    }
+    .intro img {
+        max-width: 100%;
+    }
+}
+
+
+
+
+/* ========================================= */
+/* 6. EFFET DE BRILLANCE DU LOGO             */
+/* ========================================= */
+
+/* Règle pour cibler l'image dans le header et définir la transition */
+.header-main .logo .logo-img {
+    /* Assurez-vous que la taille et les autres styles s'appliquent bien */
+    width: 160px; 
+    height: 120px; 
+    object-fit: contain;
+    border-radius: 4px;
+    
+    /* 🔑 Le secret de l'effet fluide : la transition */
+    transition: filter 0.3s ease-in-out, transform 0.3s ease-in-out; 
+    
+    /* État initial : pas de brillance (transparent) */
+    filter: drop-shadow(0 0 0 transparent);
+}
+
+/* 🌟 Effet de Brillance (Glow) au Survol :hover 🌟 */
+.header-main .logo .logo-img:hover {
+    /* Crée la brillance jaune/or, similaire à la photo */
+    /* drop-shadow(décalage-x décalage-y flou couleur) */
+    filter: drop-shadow(0 0 10px #FFD700) 
+            /* Une ombre plus large pour un effet plus diffus */
+            drop-shadow(0 0 25px #FFD700); 
+
+    /* Léger agrandissement pour accentuer l'interactivité */
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+@media(max-width:860px){
+    /* Cibler la bonne classe */
+    .header-main{
+        flex-direction: column;
+        gap: 10px;
+        height: auto; /* Permet à la hauteur de s'ajuster (Logo + Menu + Langue) */
+        padding: 15px 10px; /* Plus petit padding */
+        position: relative; /* Optionnel: Mettre en relatif si vous ne voulez pas qu'il reste en haut en permanence */
+    }
+    nav{
+        justify-content: center;
+        flex-wrap: wrap;
+        width: 100%; /* Important pour que les liens prennent la ligne */
+    }
+    nav a {
+        margin: 5px 8px; /* Plus d'espace entre les liens empilés */
+    }
+    .language-box {
+        margin-top: 10px; /* Espace le bloc de langue sous le menu */
+    }
+}
+
+/* Ajout d'une media query pour les grands écrans (tablette/desktop) */
+@media (min-width: 861px) {
+    .header-main {
+        padding: 0 40px; /* Retour au padding large sur desktop */
+    }
+    /* S'assurer que le menu redevient horizontal sur desktop */
+    .header-main nav {
+        flex-wrap: nowrap;
+        width: auto;
+    }
+}

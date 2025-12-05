@@ -1,0 +1,681 @@
+/* Design de base pour un site sportif */
+:root{
+    /* Couleurs de Thème */
+    --primary-color: #e60026;   /* Rouge dynamique */
+    --secondary-color: #002d72; /* Bleu foncé */
+    --light-color: #f4f4f4;
+    --dark-color: #333;
+
+    /* Définition du Dégradé du Header (VOTRE DÉGRADÉ ORIGINAL) */
+    --blue-main: linear-gradient(90deg, #008000, #004080); 
+    
+    /* Définition du Texte (pour les liens du menu) */
+    --text: #fff;
+    
+    /* Variables manquantes ou spécifiques (pour le gradient du body) */
+    --light: #f5f9fc; /* Ajout d'une valeur pour la variable manquante dans le body gradient */
+    
+    --logo-size: 45px;
+    --yellow-highlight: #fdd835;
+    --blue-highlight: #1e88e5;
+    --footer-bg-cta: #1a1f71;
+    --countdown-color: #00c3ff;
+}
+
+body {
+    margin: 0; 
+    /* Décalage du contenu pour le header */
+    padding-top: 55px; 
+    padding-bottom: 0; 
+    overflow-x: hidden;
+    box-sizing: border-box; 
+
+    /* CORRECTION : Fond Gris très clair au lieu d'un dégradé bleu */
+    background: #EFC8C8; 
+    
+    color: #111;
+}
+
+.header-main {
+    width: 94%;
+    background: var(--blue-main);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    position: fixed;
+    z-index: 9999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    height: 100px;
+    top: 0;
+    left: 0;
+}
+
+/* ========================================= */
+/* 6. MENU BURGER ET RESPONSIVE HEADER       */
+/* ========================================= */
+
+/* Styles du bouton burger (masqué par défaut) */
+.menu-toggle {
+    display: none; /* Masqué sur grand écran */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 10000; /* Assurez-vous qu'il est au-dessus de tout */
+    position: relative;
+    width: 40px;
+    height: 40px;
+}
+
+.icon-bar {
+    display: block;
+    width: 100%;
+    height: 4px;
+    margin: 5px 0;
+    background-color: white; /* Couleur des barres */
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* ----------------------------------------- */
+/* MEDIA QUERY : Écran mobile (max-width: 860px) */
+/* ----------------------------------------- */
+
+@media(max-width:860px){
+    /* AFFICHER LE BOUTON BURGER */
+    .menu-toggle {
+        display: block; 
+    }
+    
+    /* MODIFICATION DU HEADER POUR LE MOBILE */
+    .header-main {
+        /* On retire les styles 'flex-direction: column' et 'gap' que vous aviez */
+        flex-direction: row; 
+        justify-content: space-between; /* Remet l'alignement standard */
+        align-items: center;
+        padding: 0 20px; /* Moins de padding sur mobile */
+        height: 80px; /* Réduire la hauteur sur mobile */
+    }
+
+    /* CACHER LA NAVIGATION PAR DÉFAUT */
+    .header-main .menu {
+        /* La navigation devient un menu plein écran ou un tiroir */
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 80px; /* Commence juste après le header mobile (80px) */
+        left: 0;
+        width: 100%;
+        height: calc(100% - 80px); /* Hauteur restante de l'écran */
+        background: var(--secondary-color); /* Fond du menu (Bleu foncé) */
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+        padding: 20px 0;
+        
+        /* État initial : Masqué et décalé */
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-out;
+        z-index: 9998; /* Juste sous le header */
+        overflow-y: auto; /* Pour le défilement si beaucoup de liens */
+    }
+    
+    /* Afficher la navigation quand la classe 'active' est présente */
+    .header-main .menu.active {
+        transform: translateX(0);
+    }
+    
+    /* Style des liens dans le menu mobile */
+    .header-main .menu a {
+        padding: 15px 30px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        width: 100%;
+        text-align: left;
+    }
+    .header-main .menu a:last-child {
+        border-bottom: none;
+    }
+
+    /* Déplacer la boîte de langue si nécessaire */
+    .language-box {
+        order: 3; /* Garder à droite ou dans le menu */
+    }
+}
+
+
+/* Styles de l'animation de la croix (optionnel) */
+.menu-toggle.active .icon-bar:nth-child(2) {
+    opacity: 0;
+}
+.menu-toggle.active .icon-bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+.menu-toggle.active .icon-bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+
+
+.header-main .menu a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: bold;
+}
+
+.header-main .language-box {
+    display: flex;
+    align-items: center;
+}
+
+
+.logo img{
+  width:var(--logo-size);
+  height:var(--logo-size);
+  object-fit:contain;
+  border-radius:4px;
+  width: 100px; /* قم بتغيير هذه القيمة */
+  height: 100px; /* قم بتغيير هذه القيمة */
+}
+
+
+nav{
+  display:flex;
+  gap:25px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:15px;
+  font-weight:600;
+  text-transform:uppercase;
+  white-space:nowrap;
+  transition:0.2s;
+}
+
+nav a:hover{
+  opacity:0.7;
+}
+
+
+.language-box{
+  display:flex;
+  align-items:center;
+  background:rgba(255,255,255,0.2);
+  padding:5px 10px;
+  border-radius:6px;
+}
+
+.language-box .globe{
+  font-size:18px;
+  margin-left:8px;
+}
+
+.language-box select{
+  background:transparent;
+  border:none;
+  color:white;
+  font-size:14px;
+  font-weight:bold;
+  outline:none;
+  cursor:pointer;
+}
+
+/* Styles pour le titre H1 (qui contient à la fois l'icône et le texte) */
+.main-title {
+    /* Propriétés de base */
+    text-align: center;
+    font-size: 2.5em;
+    font-weight: bold;
+    border-bottom: 3px solid #ff3d3d; 
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+
+    /* DÉGRADÉ APPLIQUÉ À TOUT LE H1 */
+    background-image: linear-gradient(
+        90deg, 
+        #004d99 0%,     /* Bleu foncé (Style équipe) */
+        #ff3d3d 100%    /* Rouge vif (Passion) */
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent; 
+    -webkit-text-fill-color: transparent;
+}
+
+/* NOUVELLE RÈGLE : Cible spécifiquement l'icône */
+.main-title .icon-football {
+    /* Annule la transparence et force la couleur noire/grise */
+    color: initial; /* Tente de revenir à la couleur par défaut du navigateur */
+    -webkit-text-fill-color: initial; /* Annule la propriété fill-color transparente */
+    
+    /* Vous pouvez également forcer le noir si 'initial' ne fonctionne pas bien: */
+    /* color: #333; */ 
+    
+    /* Et retire le dégradé de l'icône */
+    background-image: none;
+    background-clip: unset; 
+    -webkit-background-clip: unset;
+    
+    margin-left: 10px; /* Pour séparer un peu l'icône du texte */
+}
+.subtitle {
+    text-align: center;
+    color: var(--dark-color);
+    margin-bottom: 30px;
+}
+
+
+
+/* ========================================= */
+/* 7. NOUVEAU STYLE DE PAGE DE CONTACT (SPLIT) */
+/* ========================================= */
+
+.page-content-wrapper {
+    /* Le wrapper principal centre le contenu principal tout en étant plus large que l'ancien 85% */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 40px; /* Aligner avec les marges du header */
+}
+
+.intro-full-width {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Style de la section en deux colonnes */
+.contact-split-section {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 60px;
+    background: #fff; /* Fond blanc pour séparer visuellement le bloc */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+}
+
+.split-col {
+    flex: 1; /* Chaque colonne prend la moitié de l'espace */
+    min-width: 300px; /* Pour le responsive */
+}
+
+/* --- Colonne Vidéo --- */
+.video-col h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+.embedded-media {
+    border: 4px solid var(--primary-color);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.video-info {
+    padding: 15px;
+    background: var(--light-color);
+    border-radius: 8px;
+}
+
+.video-cta-link {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.video-cta-link:hover {
+    background-color: #001f4e;
+}
+
+.form-col h2 {
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+.contact-form-new .form-group {
+    margin-bottom: 18px;
+}
+
+.contact-form-new label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: var(--dark-color);
+}
+
+.contact-form-new input, .contact-form-new textarea, .contact-form-new select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+.contact-form-new input:focus, .contact-form-new textarea:focus, .contact-form-new select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.submit-btn-new {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    width: 100%; 
+    margin-top: 10px;
+}
+
+.submit-btn-new:hover {
+    background-color: #cc0022;
+}
+
+.channels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.channel-card {
+    background-color: var(--light-color);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    border-left: 5px solid var(--primary-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.channel-card h3 {
+    color: var(--secondary-color);
+    margin-top: 0;
+}
+
+.channel-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+.social-links a {
+    display: inline;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 20px;
+    font-size: 0.9em;
+}
+
+.social-links a:hover {
+    background-color: var(--primary-color);
+}
+
+
+
+.map-full-width {
+    padding: 0 40px; 
+    margin-bottom: 60px;
+}
+
+.map-full-width .map-container {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.map-full-width h2 {
+    color: var(--dark-color);
+    text-align: center;
+    margin-bottom: 20px;
+}
+.map-full-width .address-details {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 1em;
+}
+
+
+
+@media(max-width: 768px){
+
+    .contact-split-section {
+        flex-direction: column;
+        padding: 20px;
+    }
+    .page-content-wrapper {
+        padding: 20px; 
+    }
+    .map-full-width {
+        padding: 0 20px;
+    }
+}
+
+
+.site-footer {
+    background: var(--blue-main);
+    color: #fff;
+    padding: 30px 0;
+    width: 1000px;
+    border-top: 5px solid transparent;
+    border-image: linear-gradient(to right, var(--yellow-highlight), var(--blue-highlight));
+    border-image-slice: 1;
+    animation: slideUp 1s ease-out;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 0 auto;
+    flex-wrap: wrap; 
+    gap: 30px;
+    padding: 0 40px; 
+    max-width: 2000px;
+}
+
+.site-footer h2 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 3px solid transparent;
+    width: fit-content;
+    white-space: nowrap;
+}
+
+.footer-links h2 {
+    border-color: var(--yellow-highlight);
+}
+.footer-social h2 {
+    border-color: var(--blue-highlight);
+}
+
+.footer-info {
+    max-width: 40%;
+    min-width: 250px;
+    flex-grow: 1;
+}
+.copyright-text {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+.copyright-text .highlight-yellow {
+    color: var(--yellow-highlight);
+}
+.developer-info {
+    display: flex;
+    align-items: center;
+    color: #999;
+    font-size: 14px;
+}
+.developer-info p {
+    margin: 0;
+}
+
+.icon-placeholder {
+    width: 25px;
+    height: 25px;
+    background-color: var(--blue-highlight);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+    margin-right: 10px;
+    box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.2);
+}
+
+.links-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.footer-link-button {
+    text-decoration: none;
+    color: #fff;
+    background-color: var(--link-bg);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: background-color 0.3s;
+    white-space: nowrap;
+}
+.footer-link-button:hover {
+    background-color: #2c3e50;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+}
+.social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    transition: transform 0.2s;
+    background-color: var(--link-bg);
+}
+.social-icon:hover {
+    transform: translateY(-2px);
+}
+
+.instagram {
+    
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.x {
+    background-color: #000;
+}
+.facebook {
+    background-color: #1a273b;
+}
+.youtube {
+    background-color: #FF0000;
+}
+
+.icon-text {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.facebook .icon-text {
+    font-size: 24px;
+    font-weight: 900;
+}
+.youtube .icon-text {
+    font-size: 18px;
+}
+
+
+@media(max-width:1100px){
+    main {
+        margin-top: 160px;
+    }
+}
+
+
+@media(max-width:860px){
+    
+    header{
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+        padding: 15px 20px;
+    }
+    nav{
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-left: 0;
+    }
+    .language-box {
+        margin-left: 0;
+    }
+    .header-title-container {
+        order: -1; 
+        min-width: 100%;
+    }
+    
+    .footer-cta-container, .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-info {
+        max-width: 100%;
+    }
+    .developer-info {
+        justify-content: center;
+    }
+    .site-footer h2 {
+        margin-top: 15px;
+        width: 100%;
+        border-bottom: none;
+    }
+    .footer-links, .footer-social {
+        width: 100%;
+        text-align: center;
+    }
+    .links-group, .social-icons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .history-section {
+        padding: 20px;
+    }
+    .intro img {
+        max-width: 100%;
+    }
+}

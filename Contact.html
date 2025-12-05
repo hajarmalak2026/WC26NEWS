@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactez-nous - Site Coupe du Monde</title>
+    <link rel="stylesheet" href="Contact.css">
+</head>
+<body>
+    <body>
+    <header class="header-main">
+        <div class="logo">
+            <img src="logo.png" alt="Logo du site"  class="logo-img">
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        </button>
+        <nav class="menu" id="mainMenu">
+            <a href="index.html">Accueil</a>
+            <a href="Historique.html">Historique</a>
+            <a href="Calendrier.html">Calendrier</a>
+            <a href="Matches&Stades.html">Matches&Stades</a>
+            <a href="Hospitalité.html">Hospitalité</a>
+            <a href="Billets.html">Billets</a>
+            <a href="Contact.html">Contact</a>
+  
+        </nav>
+        <div class="language-box">
+            <span class="globe">🌐</span>
+            <select>
+                <option>Français</option>
+                <option> عربية</option>
+                <option>Anglais</option>
+            </select>
+        </div>
+    </header>
+
+<main class="page-content-wrapper">
+    <div class="intro-full-width">
+        <h1 class="main-title">
+            <span class="icon-football">⚽</span> Prêt pour la Coupe du Monde 2026 ? Contactez-nous !
+        </h1>
+        <p class="subtitle">Nous sommes votre source officielle d'informations. Regardez la vidéo de présentation du tournoi et posez-nous vos questions via le formulaire.</p>
+    </div>
+
+    <section class="contact-split-section">
+        
+        <div class="split-col video-col">
+            <h2>🌍 Vivez l'Excitation</h2>
+            <div class="video-wrapper embedded-media">
+                <iframe 
+                    width="100%" 
+                    height="400"
+                    src="vidio.mp4" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div class="video-info">
+                <p>Découvrez les stades, les équipes et le calendrier prévisionnel du tournoi. Une question sur les matchs ? Laissez-nous un message !</p>
+                <a href="#contact-form-main" class="video-cta-link">Accéder au Formulaire Rapide</a>
+            </div>
+        </div>
+
+        <div class="split-col form-col" id="contact-form-main">
+            <h2>📝 Envoyez-nous un Message</h2>
+            <form action="submit_form.php" method="POST" class="contact-form-new">
+                
+                <div class="form-group">
+                    <label for="name">Nom Complet :</label>
+                    <input type="text" id="name" name="name" placeholder="Votre nom et prénom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email :</label>
+                    <input type="email" id="email" name="email" placeholder="contact@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="topic">Sujet :</label>
+                    <select id="topic" name="topic" required>
+                        <option value="">-- Sélectionnez l'objet --</option>
+                        <option value="content">Contenu / Statistique</option>
+                        <option value="tech">Support Technique</option>
+                        <option value="media">Presse et Médias</option>
+                        <option value="partnership">Partenariats</option>
+                        <option value="other">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Votre Message :</label>
+                    <textarea id="message" name="message" rows="6" placeholder="Écrivez ici votre question ou suggestion..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn-new">Envoyer le Message</button>
+                <p class="response-time-note">Réponse garantie sous 48 heures ouvrées.</p>
+            </form>
+        </div>
+    </section>
+    <section class="other-channels">
+            <h2>☎️ Canaux Rapides et Spécialisés</h2>
+            <div class="channels-grid">
+                <div class="channel-card">
+                    <h3>Presse & Médias</h3>
+                    <p>Pour les demandes urgentes et les accréditations.</p>
+                    <a href="mailto:media@votresite.com" class="channel-link">media@WC26News.com</a>
+                </div>
+                <div class="channel-card">
+                    <h3>Support Technique</h3>
+                    <p>Pour signaler un problème sur le site.</p>
+                     <a href="mailto:support@votresite.com" class="channel-link">support@WC26News.com</a>
+                </div>
+                <div class="channel-card social-links">
+                    <h3>Réseaux Sociaux</h3>
+                    <p>Pour les interactions rapides sur les matchs.</p>
+                    <a href="#" target="_blank" class="social-icon">Twitter (X)</a>
+                    <a href="#" target="_blank" class="social-icon">Instagram</a>
+                    <a href="#" target="_blank" class="social-icon">Facebook</a>
+                </div>
+            </div>
+    </section>
+
+    <section class="location-map map-full-width">
+        <h2>📍 Notre Emplacement Officiel</h2>
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3393.731778153401!2d-7.98971072464731!3d31.637841374191336!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda0236a6e2e2d97%3A0x6b69b6183e91129b!2sFacult%C3%A9%20des%20Sciences%20Semlalia%20(FSSM)!5e0!3m2!1sfr!2sma!4v1701506400000!5m2!1sfr!2sma" 
+                width="100%" 
+                height="450" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        <p class="address-details"><strong>Adresse :</strong> JXXM+JRM, Bd Prince Moulay Abdellah, Marrakech 40000</p>
+    </section>
+    
+</main>
+
+
+</body>
+    <footer class="site-footer">
+        <div class="footer-content">
+
+            <div class="footer-info">
+                <p class="copyright-text">
+                    <span class="highlight-yellow">Coupe du Monde de Football 2026. Tous <br>droits réservés.</span>
+                </p>
+                <div class="developer-info">
+                    <span class="icon-placeholder">✓</span>
+                    <p>Développé par Malak & Hajar</p>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h2>LIENS RAPIDES</h2>
+                <div class="links-group">
+                    <a href="Accueil.html" class="footer-link-button">Accueil</a>
+                    <a href="#" class="footer-link-button">Politique de confidentialité</a>
+                </div>
+            </div>
+
+            <div class="footer-social">
+                <h2>SUIVEZ NOTRE SITE</h2>
+                <div class="social-icons">
+                    <a href="#" class="social-icon instagram">
+                        <span class="icon-text">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="#fff">
+                                <path d="M12 2.2c3.2 0 3.584.012 4.85.07 1.17.054 1.95.24 2.403.402a4.923 4.923 0 0 1 1.77 1.022 4.923 4.923 0 0 1 1.022 1.77c.162.453.348 1.233.402 2.403.058 1.266.07 1.65.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.95-.402 2.403a4.923 4.923 0 0 1-1.022 1.77 4.923 4.923 0 0 1-1.77 1.022c-.453.162-1.233.348-2.403.402-1.266.058-1.65.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.95-.24-2.403-.402a4.923 4.923 0 0 1-1.77-1.022 4.923 4.923 0 0 1-1.022-1.77c-.162-.453-.348-1.233-.402-2.403C2.212 15.584 2.2 15.2 2.2 12s.012-3.584.07-4.85c.054-1.17.24-1.95.402-2.403a4.923 4.923 0 0 1 1.022-1.77 4.923 4.923 0 0 1 1.77-1.022c.453-.162 1.233-.348 2.403-.402C8.416 2.212 8.8 2.2 12 2.2zm0 1.8c-3.16 0-3.528.012-4.773.07-.99.043-1.53.2-1.886.334a3.123 3.123 0 0 0-1.13.692 3.123 3.123 0 0 0-.692 1.13c-.134.356-.291.896-.334 1.886-.058 1.245-.07 1.613-.07 4.773s.012 3.528.07 4.773c.043.99.2 1.53.334 1.886.162.384.367.706.692 1.13.424.425.746.53 1.13.692.356.134.896.291 1.886.334 1.245.058 1.613.07 4.773.07s3.528-.012 4.773-.07c.99-.043 1.53-.2 1.886-.334a3.123 3.123 0 0 0 1.13-.692 3.123 3.123 0 0 0 .692-1.13c.134-.356.291-.896.334-1.886.058-1.245.07-1.613.07-4.773s-.012-3.528-.07-4.773c-.043-.99-.2-1.53-.334-1.886a3.123 3.123 0 0 0-.692-1.13 3.123 3.123 0 0 0-1.13-.692c-.356-.134-.896-.291-1.886-.334C15.528 4.012 15.16 4 12 4zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.2-.9a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>
+                            </svg>
+                        </span>
+                    </a>
+                    <a href="#" class="social-icon x" aria-label="X (anciennement Twitter)">
+                        <span class="icon-text">X</span>
+                    </a>
+                    <a href="#" class="social-icon facebook" aria-label="Facebook">
+                        <span class="icon-text">f</span>
+                    </a>
+                    <a href="#" class="social-icon youtube" aria-label="YouTube">
+                        <span class="icon-text">▶</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const form = document.querySelector('.contact-form');
+    
+    form.addEventListener('submit', function(event) {
+        
+        const confirmation = confirm('Êtes-vous sûr de vouloir envoyer ce message?');
+        
+        if (!confirmation) {
+            event.preventDefault(); 
+        }
+    });
+
+    console.log('Page de contact prête!');
+});
+
+
+const menuToggle = document.getElementById('menuToggle');
+const mainMenu = document.getElementById('mainMenu');
+
+if (menuToggle && mainMenu) {
+    menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        mainMenu.classList.toggle('active');
+        document.body.classList.toggle('menu-open');
+    });
+    mainMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            menuToggle.classList.remove('active');
+            mainMenu.classList.remove('active');
+            document.body.classList.remove('menu-open');
+        });
+    });
+}
+    </script>
+
+</html>
